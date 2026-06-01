@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1a1a2e;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* ---- STATS ---- */
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    flex: 1;
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    min-width: 100px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+.stat-number.applied { color: #4a90e2; }
+.stat-number.interview { color: #f0a500; }
+.stat-number.offer { color: #27ae60; }
+.stat-number.rejected { color: #e74c3c; }
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* ---- FORM ---- */
+.form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #333;
+    background-color: #fafafa;
+    transition: border 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4a90e2;
+    background-color: white;
+}
+
+#addBtn {
+    grid-column: span 2;
+    padding: 13px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#addBtn:hover {
+    background-color: #357abd;
+}
+
+/* ---- TABLE ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+thead {
+    background-color: #1a1a2e;
+    color: white;
+}
+
+th {
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f8f9ff;
+}
+
+/* ---- STATUS BADGES ---- */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge-applied {
+    background-color: #e3f0fb;
+    color: #4a90e2;
+}
+
+.badge-interview {
+    background-color: #fff4e0;
+    color: #f0a500;
+}
+
+.badge-offer {
+    background-color: #e0f7ea;
+    color: #27ae60;
+}
+
+.badge-rejected {
+    background-color: #fdecea;
+    color: #e74c3c;
+}
+
+/* ---- EDIT BUTTON ---- */
+.edit-btn {
+    padding: 6px 14px;
+    background-color: #e3f0fb;
+    color: #4a90e2;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-right: 6px;
+    transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+    background-color: #4a90e2;
+    color: white;
+}
+
+/* ---- DELETE BUTTON ---- */
+.delete-btn {
+    padding: 6px 14px;
+    background-color: #fdecea;
+    color: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    #addBtn {
+        grid-column: span 1;
+    }
+
+    th, td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+}

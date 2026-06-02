@@ -5,15 +5,23 @@ const statusInput = document.getElementById('status');
 const addBtn = document.getElementById('addBtn');
 const tableBody = document.getElementById('tableBody');
 
-let applications = JSON.parse(localStorage.getItem('applications')) || [];
+const API = 'http://localhost:3000';
 
-renderTable();
+// Load applications on page load
+loadApplications();
 
-addBtn.addEventListener('click', function() {
+async function loadApplications() {
+    const response = await fetch(`${API}/applications`);
+    const applications = await response.json();
+    renderTable(applications);
+}
+
+// Listen for button click
+addBtn.addEventListener('click', async function() {
 
     const company = companyInput.value.trim();
     const position = positionInput.value.trim();
-    const date = dateInput.value;
+    const date_applied = dateInput.value;
     const status = statusInput.value;
 
     if (company === '' || position === '') {
@@ -24,40 +32,33 @@ addBtn.addEventListener('click', function() {
     const editId = addBtn.dataset.editId;
 
     if (editId) {
-        applications = applications.map(function(app) {
-            if (app.id === parseInt(editId)) {
-                return { ...app, company, position, date, status };
-            }
-            return app;
+        // Update existing
+        await fetch(`${API}/applications/${editId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ company, position, date_applied, status })
         });
-
         addBtn.textContent = 'Add Application';
         delete addBtn.dataset.editId;
-
     } else {
-        const application = {
-            id: Date.now(),
-            company,
-            position,
-            date,
-            status
-        };
-        applications.push(application);
+        // Add new
+        await fetch(`${API}/applications`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ company, position, date_applied, status })
+        });
     }
-
-    localStorage.setItem('applications', JSON.stringify(applications));
-    renderTable();
 
     companyInput.value = '';
     positionInput.value = '';
     dateInput.value = '';
     statusInput.value = 'Applied';
+
+    loadApplications();
 });
 
-function renderTable() {
+function renderTable(applications) {
     tableBody.innerHTML = '';
-
-    localStorage.setItem('applications', JSON.stringify(applications));
 
     applications.forEach(function(app) {
         const badgeClass = 'badge badge-' + app.status.toLowerCase();
@@ -65,20 +66,20 @@ function renderTable() {
         row.innerHTML = `
             <td>${app.company}</td>
             <td>${app.position}</td>
-            <td>${app.date}</td>
+            <td>${app.date_applied ? app.date_applied.split('T')[0] : ''}</td>
             <td><span class="${badgeClass}">${app.status}</span></td>
             <td>
-                <button class="edit-btn" onclick="editApplication(${app.id})">Edit</button>
+                <button class="edit-btn" onclick="editApplication(${app.id}, '${app.company}', '${app.position}', '${app.date_applied ? app.date_applied.split('T')[0] : ''}', '${app.status}')">Edit</button>
                 <button class="delete-btn" onclick="deleteApplication(${app.id})">Delete</button>
             </td>
         `;
         tableBody.appendChild(row);
     });
 
-    updateStats();
+    updateStats(applications);
 }
 
-function updateStats() {
+function updateStats(applications) {
     document.getElementById('totalCount').textContent = applications.length;
     document.getElementById('appliedCount').textContent = applications.filter(a => a.status === 'Applied').length;
     document.getElementById('interviewCount').textContent = applications.filter(a => a.status === 'Interview').length;
@@ -86,25 +87,19 @@ function updateStats() {
     document.getElementById('rejectedCount').textContent = applications.filter(a => a.status === 'Rejected').length;
 }
 
-function editApplication(id) {
-    const app = applications.find(function(a) {
-        return a.id === id;
-    });
-
-    companyInput.value = app.company;
-    positionInput.value = app.position;
-    dateInput.value = app.date;
-    statusInput.value = app.status;
+function editApplication(id, company, position, date, status) {
+    companyInput.value = company;
+    positionInput.value = position;
+    dateInput.value = date;
+    statusInput.value = status;
 
     addBtn.textContent = 'Update Application';
     addBtn.dataset.editId = id;
 }
 
-function deleteApplication(id) {
-    applications = applications.filter(function(app) {
-        return app.id !== id;
+async function deleteApplication(id) {
+    await fetch(`${API}/applications/${id}`, {
+        method: 'DELETE'
     });
-
-    localStorage.setItem('applications', JSON.stringify(applications));
-    renderTable();
+    loadApplications();
 }
